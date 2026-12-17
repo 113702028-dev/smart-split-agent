@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 帳務資料庫（不可提交）
+*.db
+*.db-journal
