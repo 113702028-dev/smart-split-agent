@@ -5,8 +5,8 @@ from datetime import datetime
 import json
 
 
-# 本地備援匯率（每單位外幣可換算多少台幣）
-RATES_DB = {
+# 本地備援匯率（每 1 單位外幣價值多少台幣），方便人類閱讀與修改
+_TWD_PER_UNIT = {
     "TWD": Decimal("1"),
     "JPY": Decimal("0.22"),
     "USD": Decimal("32"),
@@ -15,6 +15,13 @@ RATES_DB = {
     "HKD": Decimal("4.1"),
     "CNY": Decimal("4.4"),
     "GBP": Decimal("41"),
+}
+
+# 轉成與 Frankfurter API 相同的方向：
+# 每 1 單位 TWD 可換算多少外幣
+RATES_DB = {
+    currency: Decimal("1") / twd_value
+    for currency, twd_value in _TWD_PER_UNIT.items()
 }
 
 # 最近一次取得的匯率
